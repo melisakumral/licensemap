@@ -1,0 +1,12 @@
+{
+  "project_license": "MIT",
+  "deny": ["network-copyleft", "SSPL-1.0"],
+  "fail_on_unknown": true,
+  "fail_on_conditional": false,
+  "exceptions": [
+    {
+      "package": "go/example.com/oldproto",
+      "reason": "Internal module; license confirmed in review LEGAL-1042 (legal.example.com)."
+    }
+  ]
+}
