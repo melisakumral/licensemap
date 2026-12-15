@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>licensemap</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 5.5h7v6H4zM13 5.5h7v3h-7zM13 10.5h7v8h-7zM4 13.5h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M5 12h4m0 0c3 0 3-6 6-6h3M9 12c3 0 3 6 6 6h3M9 12h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4.5" cy="12" r="2" fill="currentColor"/><circle cx="19.5" cy="6" r="1.6" fill="currentColor"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/><circle cx="19.5" cy="18" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-licenses" viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3.5V7h3.5M9 11h6M9 14h6M9 17h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-matrix" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14.6" y="14.6" width="5.4" height="5.4" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="i-sbom" viewBox="0 0 24 24"><path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h2M8 12h2M8 16h2M12 8h4M12 12h4M12 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5M12 7.6v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 1 0 .8 6M19 3.5V8h-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#/overview" aria-label="licensemap overview">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="3" width="34" height="34" rx="9" class="bm-tile"/>
+        <path d="M11 20h5c4 0 4-7 8-7h4M16 20c4 0 4 7 8 7h4M16 20h12" class="bm-branch"/>
+        <circle cx="11" cy="20" r="2.6" class="bm-root"/>
+        <circle cx="29" cy="13" r="2.2" class="bm-p"/>
+        <circle cx="29" cy="20" r="2.2" class="bm-w"/>
+        <circle cx="29" cy="27" r="2.2" class="bm-s"/>
+      </svg>
+      <span class="brand-text">license<b>map</b></span>
+    </a>
+
+    <div class="project-chip" id="project-chip">
+      <span class="eyebrow">Case file</span>
+      <strong id="side-project">loading</strong>
+      <span class="chip-license" id="side-license">-</span>
+    </div>
+
+    <nav class="nav" aria-label="Pages">
+      <a href="#/overview" data-route="overview"><span class="nav-no">01</span><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="#/tree" data-route="tree"><span class="nav-no">02</span><svg><use href="#i-tree"/></svg><span>Dependency tree</span><em class="nav-badge" id="badge-tree" hidden></em></a>
+      <a href="#/licenses" data-route="licenses"><span class="nav-no">03</span><svg><use href="#i-licenses"/></svg><span>Licenses</span></a>
+      <a href="#/matrix" data-route="matrix"><span class="nav-no">04</span><svg><use href="#i-matrix"/></svg><span>Compatibility matrix</span></a>
+      <a href="#/sbom" data-route="sbom"><span class="nav-no">05</span><svg><use href="#i-sbom"/></svg><span>SBOM</span></a>
+      <a href="#/about" data-route="about"><span class="nav-no">06</span><svg><use href="#i-about"/></svg><span>About</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="live" id="live"><span class="live-dot"></span><span id="live-text">connecting</span></div>
+      <div class="scan-time" id="scan-time">-</div>
+      <div class="side-actions">
+        <button type="button" class="icon-btn" id="rescan" title="Rescan now"><svg><use href="#i-refresh"/></svg><span>Rescan</span></button>
+        <button type="button" class="icon-btn" id="theme" title="Toggle theme"><svg><use href="#i-moon"/></svg><span>Theme</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="page" data-page="overview">
+      <header class="page-head">
+        <p class="eyebrow">Folio 01 &middot; Overview</p>
+        <h1 id="ov-title">Overview</h1>
+        <p class="lede" id="ov-lede"></p>
+      </header>
+      <div class="hero card">
+        <div class="hero-main">
+          <span class="eyebrow">Project license</span>
+          <div class="hero-license"><span id="ov-license" class="lic-big">-</span><span class="cat-tag" id="ov-license-cat"></span></div>
+          <p class="hero-src" id="ov-license-src"></p>
+          <div class="ribbon" id="ov-ribbon" aria-label="Packages by category"></div>
+          <ul class="ribbon-legend" id="ov-ribbon-legend"></ul>
+        </div>
+        <div class="stamp-wrap"><div class="stamp" id="ov-stamp"><span class="stamp-big">-</span><span class="stamp-small">checking</span></div></div>
+      </div>
+      <div class="kpis">
+        <article class="card kpi"><header><span class="eyebrow">Packages</span><svg class="mini" id="kpi-eco" viewBox="0 0 96 36"></svg></header><strong id="kpi-packages">-</strong><p id="kpi-packages-sub"></p></article>
+        <article class="card kpi"><header><span class="eyebrow">Licenses</span><svg class="mini donut" id="kpi-donut" viewBox="0 0 36 36"></svg></header><strong id="kpi-licenses">-</strong><p id="kpi-licenses-sub"></p></article>
+        <article class="card kpi kpi-bad"><header><span class="eyebrow">Policy errors</span><svg class="mini" id="kpi-rules" viewBox="0 0 96 36"></svg></header><strong id="kpi-errors">-</strong><p id="kpi-errors-sub"></p></article>
+        <article class="card kpi"><header><span class="eyebrow">Identified</span><svg class="mini" id="kpi-gauge" viewBox="0 0 96 36"></svg></header><strong id="kpi-ident">-</strong><p id="kpi-ident-sub"></p></article>
+      </div>
+      <div class="cols">
+        <article class="card">
+          <header class="card-head"><h2>Needs attention</h2><a href="#/tree" class="link">See branches</a></header>
+          <ul class="findings" id="ov-findings"></ul>
+        </article>
+        <div class="stack">
+          <article class="card">
+            <header class="card-head"><h2>Manifests</h2><span class="muted" id="ov-eco-note"></span></header>
+            <div class="eco-list" id="ov-eco"></div>
+          </article>
+          <article class="card">
+            <header class="card-head"><h2>Depth</h2><span class="muted">packages per level below the manifest</span></header>
+            <svg class="depth" id="ov-depth" viewBox="0 0 320 90"></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="tree">
+      <header class="page-head">
+        <p class="eyebrow">Folio 02 &middot; Dependency tree</p>
+        <h1>Dependency tree</h1>
+        <p class="lede">Every branch takes the colour of the license it leads to. Branches that end in a conflict or an unidentified license pulse.</p>
+      </header>
+      <div class="toolbar">
+        <div class="chips" id="tree-eco" role="group" aria-label="Ecosystem"></div>
+        <div class="chips" id="tree-cats" role="group" aria-label="Categories"></div>
+        <label class="toggle"><input type="checkbox" id="tree-problems"><span>Problem branches only</span></label>
+      </div>
+      <article class="card tree-card">
+        <div class="tree-scroll" id="tree-scroll"><svg id="tree-svg" class="tree-svg" role="img" aria-label="Dependency tree"></svg></div>
+        <div class="empty" id="tree-empty" hidden></div>
+      </article>
+    </section>
+
+    <section class="page" data-page="licenses">
+      <header class="page-head">
+        <p class="eyebrow">Folio 03 &middot; Licenses</p>
+        <h1>Licenses</h1>
+        <p class="lede">One index card per license in use, then every package with where its license was read from.</p>
+      </header>
+      <div class="lic-cards" id="lic-cards"></div>
+      <article class="card">
+        <header class="card-head">
+          <h2>Packages</h2>
+          <div class="filters">
+            <label class="search"><svg><use href="#i-search"/></svg><input id="pkg-search" type="search" placeholder="Filter by name or license" aria-label="Filter packages"></label>
+            <select id="pkg-cat" aria-label="Category"><option value="">All categories</option></select>
+            <select id="pkg-eco" aria-label="Ecosystem"><option value="">All ecosystems</option></select>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="pkg-table">
+            <thead><tr>
+              <th data-sort="name">Package</th><th data-sort="ecosystem">Eco</th><th data-sort="license">License</th>
+              <th data-sort="category">Category</th><th data-sort="verdict">Verdict</th><th data-sort="confidence">Confidence</th><th>Source</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="pkg-empty" hidden></div>
+      </article>
+    </section>
+
+    <section class="page" data-page="matrix">
+      <header class="page-head">
+        <p class="eyebrow">Folio 04 &middot; Compatibility matrix</p>
+        <h1>Compatibility matrix</h1>
+        <p class="lede" id="mx-lede">Can code under the row's license go into a project under the column's license and be distributed?</p>
+      </header>
+      <div class="cols cols-wide">
+        <article class="card">
+          <div class="matrix" id="matrix"></div>
+          <ul class="mx-legend">
+            <li><i class="lv lv-ok"></i>compatible</li><li><i class="lv lv-conditional"></i>with conditions</li>
+            <li><i class="lv lv-conflict"></i>conflict</li><li><i class="lv lv-unknown"></i>unknown</li>
+          </ul>
+        </article>
+        <article class="card note-card" id="mx-note"></article>
+      </div>
+      <article class="card">
+        <header class="card-head"><h2>Pairs in this project</h2><span class="muted" id="mx-pairs-note"></span></header>
+        <ul class="pairs" id="mx-pairs"></ul>
+      </article>
+      <article class="card">
+        <header class="card-head"><h2>Policy</h2><span class="muted mono" id="mx-policy-file"></span></header>
+        <div class="policy" id="mx-policy"></div>
+      </article>
+    </section>
+
+    <section class="page" data-page="sbom">
+      <header class="page-head">
+        <p class="eyebrow">Folio 05 &middot; SBOM</p>
+        <h1>Software bill of materials</h1>
+        <p class="lede">The project's list of ingredients, in the two formats supply-chain tools read.</p>
+      </header>
+      <div class="sbom-cards">
+        <article class="card sbom-card" data-format="spdx">
+          <span class="eyebrow">SPDX 2.3 &middot; JSON</span><h2>SPDX document</h2>
+          <p>Packages with concluded and declared licenses, purls and DEPENDS_ON relationships.</p>
+          <dl class="facts" id="sbom-spdx-facts"></dl>
+          <div class="sbom-actions"><button type="button" class="btn ghost" data-preview="spdx">Preview</button><a class="btn" id="dl-spdx" href="#"><svg><use href="#i-download"/></svg>Download</a></div>
+        </article>
+        <article class="card sbom-card" data-format="cyclonedx">
+          <span class="eyebrow">CycloneDX 1.5 &middot; JSON</span><h2>CycloneDX BOM</h2>
+          <p>Library components with license ids or expressions and a dependency graph.</p>
+          <dl class="facts" id="sbom-cdx-facts"></dl>
+          <div class="sbom-actions"><button type="button" class="btn ghost" data-preview="cyclonedx">Preview</button><a class="btn" id="dl-cdx" href="#"><svg><use href="#i-download"/></svg>Download</a></div>
+        </article>
+      </div>
+      <article class="card">
+        <header class="card-head"><h2 id="sbom-preview-title">Preview</h2><span class="muted mono" id="sbom-preview-size"></span></header>
+        <pre class="code" id="sbom-preview"></pre>
+      </article>
+    </section>
+
+    <section class="page" data-page="about">
+      <header class="page-head">
+        <p class="eyebrow">Folio 06 &middot; About</p>
+        <h1>About licensemap</h1>
+        <p class="lede">Projects are built from other people's code, and each piece arrives with terms of use. licensemap lists the terms each piece came with, warns where they clash, and writes the ingredient list.</p>
+      </header>
+      <div class="about-grid">
+        <article class="card">
+          <h2>Categories</h2>
+          <ul class="cat-explain">
+            <li><i class="dot c-permissive"></i><div><b>Permissive</b><p>MIT, BSD, ISC, Apache-2.0. Use anywhere; keep the notice.</p></div></li>
+            <li><i class="dot c-weak-copyleft"></i><div><b>Weak copyleft</b><p>MPL-2.0, LGPL, EPL. Changes to the library itself stay open; your code does not have to.</p></div></li>
+            <li><i class="dot c-strong-copyleft"></i><div><b>Strong copyleft</b><p>GPL-2.0, GPL-3.0. The combined work must be released under the GPL.</p></div></li>
+            <li><i class="dot c-network-copyleft"></i><div><b>Network copyleft</b><p>AGPL-3.0, SSPL. As strong copyleft, and serving it over a network counts.</p></div></li>
+            <li><i class="dot c-unknown"></i><div><b>Unknown</b><p>No license found or not recognized. Treated as a finding until someone checks.</p></div></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>How licenses are found</h2>
+          <ol class="steps">
+            <li>Declared metadata: the package.json <code>license</code> field, METADATA <code>License-Expression</code>, trove classifiers.</li>
+            <li>License files in the installed package: the Go module cache or <code>vendor/</code>, <code>node_modules</code>, <code>*.dist-info</code>.</li>
+            <li>In each file: an <code>SPDX-License-Identifier</code> tag, else the first title or grant phrase, confirmed by word-trigram similarity with embedded reference texts.</li>
+            <li>Nothing found: <code>unknown</code>. No network access, ever.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>Policy file</h2>
+<pre class="code small">{
+  "project_license": "MIT",
+  "deny": ["network-copyleft", "SSPL-1.0"],
+  "allow": [],
+  "fail_on_unknown": true,
+  "fail_on_conditional": false,
+  "exceptions": [
+    { "package": "go/example.com/oldproto",
+      "reason": "License confirmed in review." }
+  ]
+}</pre>
+        </article>
+        <article class="card">
+          <h2>Commands</h2>
+          <dl class="cmds">
+            <dt>scan</dt><dd>list every dependency with its license (table, json, markdown; list or tree)</dd>
+            <dt>check</dt><dd>apply the policy; exit status 3 on errors, for CI</dd>
+            <dt>sbom</dt><dd>SPDX 2.3 or CycloneDX 1.5 JSON</dd>
+            <dt>serve</dt><dd>this dashboard, on 127.0.0.1, rescanning when manifests change</dd>
+          </dl>
+          <p class="muted small" id="about-version"></p>
+          <p class="muted small">The compatibility rules are a screening aid for distribution scenarios, not legal advice.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button type="button" class="icon-btn drawer-close" id="drawer-close" title="Close"><svg><use href="#i-close"/></svg></button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="tooltip" id="tooltip" hidden></div>
+
+<script src="tree.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "ledger-web",
+  "version": "1.4.0",
+  "description": "Web front end for the ledger demo",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://ledger.example.com",
+  "dependencies": {
+    "@example/icons": "^1.0.0",
+    "chart-kit": "^2.1.0",
+    "dual-codec": "^1.5.0",
+    "mystery-utils": "^0.0.3",
+    "pdf-forge": "^0.8.1",
+    "sync-store": "^4.0.0",
+    "tiny-router": "^3.2.0"
+  },
+  "devDependencies": {
+    "test-runner": "^9.1.0"
+  }
+}

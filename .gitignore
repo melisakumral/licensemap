@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/licensemap
+/licensemap.exe
+*.test
+*.out
+coverage.*
+.DS_Store
