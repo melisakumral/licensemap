@@ -53,6 +53,7 @@ func Run(opts Options) (*Result, error) {
 		run      func(*Result) error
 	}{
 		{"go.mod", s.scanGo},
+		{"package.json", s.scanNode},
 	}
 	seen := false
 	for _, st := range steps {
