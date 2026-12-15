@@ -1,6 +1,0 @@
-# Reporting worker for the ledger demo
-requests-lite==2.1.0
-tabulate-x==0.9.0
-qtbind==5.15.0 ; python_version >= "3.9"
-chardet_mini==4.0.0
-unknownpkg==0.1
